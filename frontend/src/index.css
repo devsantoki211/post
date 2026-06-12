@@ -1,0 +1,180 @@
+/* ==========================================================================
+   1. JAPANESE SPRING DESIGN TOKENS
+   ========================================================================== */
+:root {
+  --clr-primary: #bc002d;         /* True Japanese Crimson Red */
+  --clr-primary-hover: #9e0024;   /* Deep Emperor Red */
+  --bg-app: #f2ede4;              /* Deepened Washi Paper Off-White to emphasize background ink */
+  --bg-surface: #ffffff;          /* Pure White Card Base */
+  --text-main: #1c1c1c;           /* Sumi Ink Dark Charcoal */
+  --text-muted: #78716c;
+  --border-color: #fca5a5;        /* Soft Sakura Pink Border Accent */
+
+  --radius-gate: 4px;             
+  --transition-smooth: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-soft: 0 25px 50px -12px rgba(188, 0, 45, 0.18);
+}
+
+/* ==========================================================================
+   2. MODERN REBOOT & BODY BACKGROUND (Outer Dragon)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: 'Noto Serif JP', system-ui, -apple-system, serif;
+  display: grid;
+  place-items: center; 
+  padding: 24px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Outer screen background - darkened for clear visibility */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  
+  background-image: url('./assets/dragon2.jpg');
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  
+  /* Increased opacity and high contrast for sharp details */
+  opacity: 0.45; 
+  filter: contrast(130%) brightness(90%);
+}
+
+/* ==========================================================================
+   3. STRUCTURAL FORM & DRAGON CARD DESIGN (Inner Dragon)
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: 460px; 
+  margin: auto;
+}
+
+.japanese-card {
+  background-color: var(--bg-surface);
+  border-top: 6px solid var(--clr-primary); 
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 40px 32px;
+  border-radius: var(--radius-gate);
+  box-shadow: var(--shadow-soft);
+  
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Inner card background artwork - boosted visibility */
+.japanese-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1; 
+  pointer-events: none;
+  
+  background-image: url('./assets/dragon.jpg');
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  
+  /* High contrast mix to pop details forward behind form inputs */
+  opacity: 0.55; 
+  filter: contrast(140%) brightness(95%);
+}
+
+.japanese-card h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 32px;
+  color: var(--clr-primary);
+  border-bottom: 2px dashed var(--border-color);
+  padding-bottom: 12px;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8); /* Ensures header stands out over the dark dragon ink */
+}
+
+/* ==========================================================================
+   4. FORM CONTROLS
+   ========================================================================== */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  color: var(--text-main);
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9); /* Adds readability glow over background artwork */
+}
+
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  padding: 14px 16px;
+  background-color: rgba(255, 255, 255, 0.92); /* Keeps input box clear for typing */
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-gate);
+  transition: var(--transition-smooth);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--clr-primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(188, 0, 45, 0.15);
+}
+
+input[type="file"] {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  background-color: rgba(255, 250, 251, 0.85);
+  border: 1px dashed var(--clr-primary);
+  border-radius: var(--radius-gate);
+  cursor: pointer;
+}
+
+.btn-submit {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  padding: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background-color: var(--clr-primary);
+  color: #ffffff;
+  border-radius: var(--radius-gate);
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 14px rgba(188, 0, 45, 0.3);
+}
+
+.btn-submit:hover {
+  background-color: var(--clr-primary-hover);
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
